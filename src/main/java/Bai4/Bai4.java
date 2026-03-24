@@ -1,18 +1,9 @@
+package Bai4;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.List;
-
-class TestResult {
-    String data;
-
-    public TestResult(String data) {
-        this.data = data;
-    }
-    public String getData() {
-        return data;
-    }
-}
 
 public class Bai4 {
     private static final String CONNECTION_STRING = "jdbc:mysql://localhost:3306/bt_javaAdvanced_ss12";
@@ -23,8 +14,8 @@ public class Bai4 {
         String sql = "INSERT INTO Results(data) VALUES (?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            for (TestResult result : list) {
-                pstmt.setString(1, result.getData());      // nạp tham số
+            for (TestResult tr : list) {
+                pstmt.setString(1, tr.getData());      // nạp tham số
                 pstmt.executeUpdate();
             }
         }
